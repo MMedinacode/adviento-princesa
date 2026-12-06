@@ -74,12 +74,14 @@
   /* Álbum en pantalla completa (día 24) */
   #show { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #5a2a3c, #1e0c14); }
   #show[hidden] { display: none; }
-  #show > img { position: absolute; inset: 0 0 100px; width: 100%; height: calc(100% - 100px); object-fit: contain; opacity: 0; transition: opacity 1.2s; }
+  #show > img { position: absolute; inset: 0 0 50px; width: 100%; height: calc(100% - 50px); object-fit: contain; opacity: 0; transition: opacity 1.2s; }
   #show .cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; float: none; }
   #show .lado { position: absolute; top: 40%; z-index: 2; border: 0; background: #fff3; color: #fff; font-size: 2rem; width: 44px; height: 64px; border-radius: 12px; cursor: pointer; }
   #show .izq { left: 8px; } #show .der { right: 8px; }
-  #showPie { position: absolute; bottom: 92px; width: 100%; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 4px #000; }
-  #showMusica { position: absolute; bottom: 6px; left: 2.5%; width: 95%; }
+  #showPie { position: absolute; bottom: 16px; width: 100%; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 4px #000; }
+  #btnMusica { position: fixed; bottom: 14px; left: 14px; z-index: 31; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; font-size: 1.4rem; box-shadow: 0 2px 8px #0004; cursor: pointer; }
+  .porques li { list-style: none; margin: 8px 0; } .porques small { color: var(--rosa-osc); }
+  .creditos { font-size: .7rem; opacity: .7; }
   .corazon { position: fixed; top: -30px; pointer-events: none; animation: caer linear forwards; z-index: 20; }
   @keyframes caer { to { transform: translateY(110vh) rotate(360deg); opacity: .3; } }
 </style>
@@ -95,7 +97,7 @@
   <div class="grilla" id="grilla"></div>
   <p class="proximo" id="proximo"></p>
 </main>
-<footer>Cada día se abre una cajita a las 00:00 🎁 · Hecho con amor por tu mooooor</footer>
+<footer>Cada día se abre una cajita a las 00:00 🎁 · Hecho con amor por tu mooooor<br><span class="creditos">Villancicos: Kevin MacLeod (incompetech.com), licencia CC BY 3.0, vía Wikimedia Commons</span></footer>
 
 <div class="fondo" id="fondo"><div class="caja" id="caja"></div></div>
 
@@ -105,8 +107,9 @@
   <button class="lado izq" onclick="showPaso(-1)" aria-label="Anterior">‹</button>
   <button class="lado der" onclick="showPaso(1)" aria-label="Siguiente">›</button>
   <div id="showPie"></div>
-  <iframe id="showMusica" height="80" allow="autoplay; encrypted-media"></iframe>
 </div>
+<audio id="villancico"></audio>
+<button id="btnMusica" hidden onclick="silenciar()" aria-label="Silenciar o activar la música">🔊</button>
 
 <script>
 // ====== LO QUE TIENES QUE RELLENAR ======
@@ -137,7 +140,7 @@ Te amo, mi niña.`, firma: 'Tu mooooor 💗' },
        texto: 'De todas las fotos que tenemos, esta es de mis favoritas. Mírate lo feliz que sales. Así quiero verte siempre.' },
 
   3: { emo: '🎶', tipo: 'cancion', titulo: 'Una canción para ti', link: () => CANCION,
-       texto: 'Hoy te regalo "La Boda" de Camilo. Ponte audífonos, cierra los ojitos y piensa en mí. Cada vez que la escuches, acuérdate de que es tuya.' },
+       texto: 'Hoy te regalo "La Boda" de Camilo. La elegí porque Camilo es tu artista favorito y porque, cuando la escucho, pienso en nuestro futuro juntos, con Dios al centro. Ponte audífonos, cierra los ojitos y piensa en mí. Cada vez que la escuches, acuérdate de que es tuya.' },
 
   4: { emo: '🌷', tipo: 'lista', titulo: '10 cosas que amo de ti', items: [
        'Tu sonrisa cuando algo te da risa de verdad.',
@@ -184,7 +187,28 @@ Te amo, mi niña.`, firma: 'Tu mooooor 💗' },
        nota: 'Tú dime el día y yo llego con todo listo.' },
 
   14: { emo: '🎧', tipo: 'cancion', titulo: 'Nuestras canciones', link: () => PLAYLIST,
-       texto: 'Te armé una playlist con canciones que me recuerdan a ti y a nosotros. Para que la escuches en la micro, trabajando o antes de dormir.' },
+       texto: 'Te armé una playlist con canciones que me recuerdan a ti y a nosotros. Para que la escuches en la micro, trabajando o antes de dormir. Abajo te dejo por qué está cada una.',
+       porques: [
+         ['No Hay Nadie Más', 'Porque es verdad: para mí no hay nadie más.'],
+         ['Tutu', 'Porque es de Camilo, tu favorito, y es imposible escucharla sin sonreír.'],
+         ['La Boda', 'Porque cuando la escucho pienso en nuestro futuro juntos.'],
+         ['Mi Persona Favorita', 'Porque eso eres: mi persona favorita.'],
+         ['Princesa', 'Porque eres mi princesa, y no hay otra.'],
+         ["Can't Help Falling in Love", 'Porque no pude evitar enamorarme de ti.'],
+         ['Tattoo (con Camilo)', 'Porque te quedaste marcada en mí como un tatuaje.'],
+         ['Eres Tú', 'Porque Morat es tu banda favorita y porque la respuesta siempre eres tú.'],
+         ['Perfect', 'Porque para mí eres perfecta, aunque tú digas que no.'],
+         ['A Thousand Years', 'Porque te amaría mil años más.'],
+         ['Robarte un Beso', 'Porque siempre ando buscando cómo robarte un beso (para eso está el vale del día 7 😏).'],
+         ['Aprender a Quererte', 'Porque todos los días aprendo a quererte un poquito mejor.'],
+         ['Yellow', 'Porque todo brilla más cuando estás tú.'],
+         ['Vida de Rico', 'Porque contigo me siento millonario aunque no tenga ni uno.'],
+         ['Photograph', 'Porque guardamos lo nuestro en fotos, como las de este calendario.'],
+         ["Say You Won't Let Go", 'Porque quiero que nuestra historia llegue hasta viejitos.'],
+         ['Tu Jardín con Enanitos', 'Porque lo único que quiero es una vida sencilla contigo.'],
+         ['Andas en Mi Cabeza', 'Porque andas en mi cabeza todo el día, literal.'],
+         ['Una Lady Como Tú', 'Porque no hay otra lady como tú.'],
+         ['Para Enamorarte', 'Porque todos los días quiero enamorarte otra vez.']] },
 
   15: { emo: '💆‍♀️', tipo: 'vale', que: 'Vale por masajes', usos: 3, vence: null,
        nota: 'Tres masajes, para cuando tengas la espalda o los pies muertos.' },
@@ -309,6 +333,7 @@ function abrir(d) {
     h += `<h2>${x.titulo}</h2><p>${x.texto}</p>` + (l
       ? `<iframe src="${l.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0]}" height="${l.includes('playlist') ? 380 : 152}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
       : `<p><em>🎶 Muy pronto aparece aquí 🎶</em></p>`);
+    if (x.porques) h += `<ul class="porques">${x.porques.map(([c, p]) => `<li>🎵 <strong>${c}</strong><br><small>${p}</small></li>`).join('')}</ul>`;
   } else if (x.tipo === 'lista') {
     h += `<h2>${x.titulo}</h2><ol class="lista">${x.items.map((t, i) => `<li class="oculta" onclick="this.classList.remove('oculta')">${i + 1}. ${t}</li>`).join('')}</ol>`;
   } else if (x.tipo === 'regalo') {
@@ -329,6 +354,28 @@ function abrir(d) {
   }
   mostrar(h);
   lluviaCorazones();
+  musicaFondo(['foto', 'galeria', 'linea', 'final'].includes(x.tipo));
+}
+
+// Villancicos de fondo mientras ve fotos. Suenan desde Wikimedia Commons (Kevin MacLeod, CC BY 3.0 / dominio público).
+// El navegador solo deja sonar audio tras un toque, por eso parte al abrir la cajita.
+const VILLANCICOS = ['2/24/Silent_Night_%28Kevin_MacLeod%29_%28ISRC_USUAN1100075%29', '4/4f/Jingle_Bells_%28Calm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100188%29',
+  'c/c1/Oh_Holy_Night_%28Kevin_MacLeod%29_%28ISRC_USUAN1100127%29', '9/90/Angels_We_Have_Heard_On_High_%28piano%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100329%29']
+  .map(p => `https://upload.wikimedia.org/wikipedia/commons/transcoded/${p}.oga/${p.split('/')[2]}.oga.mp3`);
+const musica = { i: 0, mudo: localStorage.getItem('mudo') === '1' };
+const audio = document.getElementById('villancico');
+audio.onended = () => { musica.i = (musica.i + 1) % VILLANCICOS.length; audio.src = VILLANCICOS[musica.i]; audio.play(); };
+document.getElementById('btnMusica').textContent = musica.mudo ? '🔇' : '🔊';
+function musicaFondo(on) {
+  document.getElementById('btnMusica').hidden = !on;
+  if (!on || musica.mudo) { audio.pause(); return; }
+  if (!audio.src) audio.src = VILLANCICOS[0];
+  audio.play().catch(() => {});
+}
+function silenciar() {
+  musica.mudo = !musica.mudo; localStorage.setItem('mudo', musica.mudo ? '1' : '');
+  document.getElementById('btnMusica').textContent = musica.mudo ? '🔇' : '🔊';
+  musicaFondo(true);
 }
 
 function vale(d, v) {
@@ -355,8 +402,6 @@ function canjear(d) {
 const show = { i: -1, t: null, frente: 'showA' };
 function verShow() {
   document.getElementById('show').hidden = false;
-  const m = document.getElementById('showMusica');
-  if (!m.src) m.src = CANCION.replace('open.spotify.com/', 'open.spotify.com/embed/');
   show.i = -1; showPaso(1);
 }
 function showPaso(n) {
@@ -391,7 +436,7 @@ function mostrar(html) {
   document.getElementById('caja').innerHTML = `<button class="cerrar" onclick="cerrar()" aria-label="Cerrar">✕</button>` + html;
   document.getElementById('fondo').classList.add('ver');
 }
-function cerrar() { document.getElementById('fondo').classList.remove('ver'); pintarGrilla(); }
+function cerrar() { document.getElementById('fondo').classList.remove('ver'); musicaFondo(false); pintarGrilla(); }
 document.getElementById('fondo').onclick = e => { if (e.target.id === 'fondo') cerrar(); };
 
 function lluviaCorazones() {
