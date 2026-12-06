@@ -89,7 +89,7 @@
 <script>
 // ====== LO QUE TIENES QUE RELLENAR ======
 const WHATSAPP = '';          // tu número con código de país, sin + ni espacios. Ej: '56912345678'
-const CANCION = '';           // link de Spotify de la canción de Camilo (día 3)
+const CANCION = 'https://open.spotify.com/track/4vj6sWvmBLMhoF8AWQSeHX';         // link de Spotify de la canción de Camilo (día 3)
 const PLAYLIST = '';          // link de Spotify de la playlist "nuestras canciones" (día 14)
 // ========================================
 
@@ -112,7 +112,7 @@ Te amo, mi niña.`, firma: 'Tu mooooor 💗' },
        texto: 'De todas las fotos que tenemos, esta es de mis favoritas. Mírate lo feliz que sales. Así quiero verte siempre.' },
 
   3: { emo: '🎶', tipo: 'cancion', titulo: 'Una canción para ti', link: () => CANCION,
-       texto: 'Hoy te regalo una canción de Camilo. Ponte audífonos, cierra los ojitos y piensa en mí. Cada vez que la escuches, acuérdate de que es tuya.' },
+       texto: 'Hoy te regalo "La Boda" de Camilo. Ponte audífonos, cierra los ojitos y piensa en mí. Cada vez que la escuches, acuérdate de que es tuya.' },
 
   4: { emo: '🌷', tipo: 'lista', titulo: '10 cosas que amo de ti', items: [
        'Tu sonrisa cuando algo te da risa de verdad.',
@@ -168,16 +168,16 @@ Te amo, mi niña.`, firma: 'Tu mooooor 💗' },
   16: { emo: '✨', tipo: 'vale', que: 'Vale: tú eliges el panorama y yo digo que sí a todo', usos: 1, vence: '2027-03-31',
        nota: 'Un día completo. Sin reclamos (o casi 😅).' },
 
-  17: { emo: '🌧️', tipo: 'carta', titulo: 'Para cuando tengas un día difícil', texto:
-`Guarda esta cajita, porque la puedes abrir todas las veces que quieras.
+  17: { emo: '☀️', tipo: 'carta', titulo: 'Para cualquier día', texto:
+`Esta cajita es para abrirla cualquier día, las veces que quieras.
 
-Mi vida, si estás leyendo esto en un día malo: respira. Ya hiciste suficiente por hoy. Sé que te exiges mucho, que trabajas harto y que quieres que todo salga perfecto, y por eso mismo a veces terminas tan cansada. Está bien cansarse. No tienes que poder con todo sola.
+Mi vida, no sé cómo te tocó el día de hoy, pero sí sé algo: todo va a estar bien. Si fue un día bonito, lo quiero celebrar contigo. Si fue un día normal, también, porque contigo hasta los días normales tienen algo especial.
 
-Acuérdate de que hay alguien que está orgulloso de ti todos los días, incluso los días en que tú no lo estás. Ese soy yo.
+Eres fuerte, eres capaz y eres mucho más de lo que tú misma crees. Todo lo que te propongas te va a resultar, a tu ritmo y a tu manera. Yo voy a estar ahí, mirándote con cara de orgulloso.
 
-Escríbeme, llámame o mándame un "mor" y llego con un abrazo (tienes vales ilimitados, úsalos).
+Cuando quieras, escríbeme, llámame o mándame un "mor". Siempre voy a estar para ti (y acuérdate de que los abrazos son ilimitados).
 
-Te amo, princesa. Mañana va a ser mejor.`, firma: 'Tu mor 💗' },
+Te amo, princesa. Lo mejor todavía viene.`, firma: 'Tu mor 💗' },
 
   18: { emo: '🍦', tipo: 'vale', que: 'Vale por tu helado o postre favorito', usos: 1, vence: '2026-12-31',
        nota: 'El que tú quieras, del tamaño que tú quieras.' },
@@ -199,12 +199,17 @@ Te amo, princesa. Mañana va a ser mejor.`, firma: 'Tu mor 💗' },
   21: { emo: '😌', tipo: 'vale', que: 'Vale por ganar una discusión', usos: 1, vence: null,
        nota: 'Lo muestras y automáticamente tienes la razón. Úsalo sabiamente.' },
 
-  22: { emo: '🏆', tipo: 'carta', titulo: 'Por qué estoy orgulloso de ti', texto:
-`Princesa, hoy no te regalo un vale. Te regalo algo que quiero que sepas: estoy muy orgulloso de ti.
+  22: { emo: '🙏', tipo: 'carta', titulo: 'Gracias a Dios por ti', texto:
+`Princesa, hoy no te regalo un vale. Te quiero contar algo que le digo a Dios seguido: gracias por ti.
 
-Orgulloso de lo trabajadora que eres. De cómo cumples aunque estés cansada. De que nunca haces las cosas a medias. De lo correcta que eres, aunque nadie esté mirando. De lo buena persona que eres con tu familia, con tus amigos y conmigo.
+Dios me regaló a alguien mucho mejor de lo que yo me imaginaba. Una mujer que lo ama a Él, que es trabajadora, correcta y tierna, y que hace todo con el corazón. Cuando oro, tú estás ahí: le pido que te cuide, que te guíe y que te bendiga en todo lo que hagas.
 
-Tienes 20 años y ya eres una mujer que admiro un montón. Lo que te propongas lo vas a lograr, y yo voy a estar ahí aplaudiéndote en primera fila.`, firma: 'Tu mor, que te admira 💗' },
+Me encanta que nuestra relación tenga a Dios al centro. La Biblia dice que "cordón de tres dobleces no se rompe pronto" (Eclesiastés 4:12), y así quiero que seamos siempre: tú, yo y Él.
+
+Y hay un versículo que cada vez que lo leo pienso en ti:
+"Muchas mujeres hicieron el bien; mas tú sobrepasas a todas." (Proverbios 31:29)
+
+Estoy orgulloso de la mujer que eres y de la mujer de Dios que estás llegando a ser.`, firma: 'Tu mor, que ora por ti 💗' },
 
   23: { emo: '🧺', tipo: 'vale', que: 'Vale por un picnic con sesión de fotos juntos', usos: 1, vence: '2027-03-31',
        nota: 'Yo llevo la comida, tú llevas tu sonrisa. Volvemos con fotos nuevas para el álbum.' },
