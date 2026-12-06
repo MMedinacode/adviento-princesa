@@ -55,8 +55,11 @@
   .vale .datos { font-size: .9rem; margin: 10px 0; display: grid; gap: 4px; }
   .btn { border: 0; background: var(--rosa-osc); color: #fff; font: inherit; font-weight: 700; padding: 10px 20px; border-radius: 99px; cursor: pointer; margin-top: 6px; }
   .btn:disabled { background: #ccc; cursor: default; }
-  .galeria img { width: 100%; border-radius: 14px; display: block; aspect-ratio: 3/4; object-fit: cover; }
+  #galImg { width: 100%; height: 55vh; border-radius: 14px; display: block; object-fit: contain; background: #fff; }
   .galeria .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .miniaturas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; }
+  .miniaturas img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: pointer; }
+  #btnAlbum { margin: 12px auto 0; display: block; }
   .linea { border-left: 3px solid var(--rosa); margin-left: 8px; padding-left: 16px; }
   .linea .hito { margin-bottom: 18px; position: relative; }
   .linea .hito::before { content: '💗'; position: absolute; left: -29px; top: 0; }
@@ -77,6 +80,7 @@
   <h1>Para mi princesa 💗</h1>
   <p class="sub">Calendario de Adviento de Ángela · diciembre 2026</p>
   <div class="contador" id="contador"></div>
+  <button class="btn" id="btnAlbum" hidden onclick="abrir(8)">📷 Nuestro álbum</button>
 </header>
 <main>
   <div class="grilla" id="grilla"></div>
@@ -95,6 +99,9 @@ const PLAYLIST = '';          // link de Spotify de la playlist "nuestras cancio
 
 const INICIO = '2025-05-28';  // aniversario
 const F = n => `fotos/f${String(n).padStart(3, '0')}.jpg`;
+// Álbum del día 8 (y del botón 📷): fotos/ (álbum Amor) + album/ (resto de carpetas del celular)
+const ALBUM = [F(16), F(24), F(27), F(28), F(44), F(48), F(70), F(71), F(72), F(97), F(104), F(109), F(129), F(133), F(136), F(143), F(161), F(172), F(182), F(188), F(194), F(206), F(220), F(235), F(265), F(271), F(281), F(282), F(284), F(287), F(288), F(292), F(294), F(296), F(298), F(300), F(301), F(302), F(308), F(324), F(336), F(337), F(338), F(361), F(389), F(390), F(391), F(405), F(412), F(413), F(425), F(426),
+  ...['c252', 'c276', 'c287', 'c307', 'c318', 'c380', 'c441', 'c444', 'c447', 'c472', 'c474', 'c478', 'c486', 'c490', 'c491', 'c525', 'c526', 'c528', 'c530', 'c533', 'c535', 'c543', 'c545', 'c645', 'c646', 'c681', 'i012', 'i020', 'd002'].map(n => `album/${n}.jpg`)];
 
 const DIAS = {
   1: { emo: '💌', tipo: 'carta', titulo: 'Una cartita para ti', texto:
@@ -135,9 +142,8 @@ Te amo, mi niña.`, firma: 'Tu mooooor 💗' },
   7: { emo: '💋', tipo: 'vale', que: 'Cupón de besitos', usos: Infinity, vence: null,
        nota: 'Válido para siempre. Se canjea las veces que quieras, sin aviso previo.' },
 
-  8: { emo: '🖼️', tipo: 'galeria', titulo: 'Nuestros momentos',
-       fotos: [16, 27, 70, 72, 136, 161, 288, 389, 391, 405].map(F),
-       texto: 'Pon nuestra canción del día 3 y pasa las fotos 🎶' },
+  8: { emo: '🖼️', tipo: 'galeria', titulo: 'Nuestro álbum', fotos: ALBUM,
+       texto: 'Todas nuestras fotos juntas en un solo lugar. Pon nuestra canción del día 3 y míralas 🎶 Desde hoy este álbum queda guardado en el botón 📷 de arriba, para que lo veas cuando quieras.' },
 
   9: { emo: '🌹', tipo: 'vale', que: 'Vale por una cita sorpresa', usos: 1, vence: '2027-03-31',
        nota: 'Yo planeo todo: tú solo te arreglas y te dejas llevar.' },
@@ -239,6 +245,7 @@ const usados = n => +(localStorage.getItem('vale-' + n) || 0);
 
 function pintarGrilla() {
   document.getElementById('contador').textContent = `Llevamos ${diasEntre(INICIO, hoyChile())} días juntos 💗`;
+  document.getElementById('btnAlbum').hidden = !abierto(8);
   const g = document.getElementById('grilla');
   g.innerHTML = '';
   for (let d = 1; d <= 24; d++) {
@@ -291,7 +298,8 @@ function abrir(d) {
     h += `<h2>Un vale para ti</h2>` + vale(d, x);
   } else if (x.tipo === 'galeria') {
     h += `<h2>${x.titulo}</h2><p>${x.texto}</p><div class="galeria"><img id="galImg" src="${x.fotos[0]}" alt="Nosotros">
-      <div class="nav"><button class="btn" onclick="galMover(-1)">‹</button><span id="galNum">1 / ${x.fotos.length}</span><button class="btn" onclick="galMover(1)">›</button></div></div>`;
+      <div class="nav"><button class="btn" onclick="galMover(-1)">‹</button><span id="galNum">1 / ${x.fotos.length}</span><button class="btn" onclick="galMover(1)">›</button></div>
+      <div class="miniaturas">${x.fotos.map((f, i) => `<img src="${f}" alt="" loading="lazy" onclick="galMover(${i} - galeria.i); document.getElementById('galImg').scrollIntoView({behavior: 'smooth'})">`).join('')}</div></div>`;
     galeria = { fotos: x.fotos, i: 0 };
   } else if (x.tipo === 'linea') {
     h += `<h2>${x.titulo}</h2><div class="linea">${x.hitos.map(t => `<div class="hito"><div class="fecha">${t.f}</div>${t.t}${t.img ? `<img src="${t.img}" alt="" loading="lazy">` : ''}</div>`).join('')}</div>`;
