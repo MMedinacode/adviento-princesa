@@ -288,7 +288,7 @@ function abrir(d) {
   } else if (x.tipo === 'cancion') {
     const l = x.link();
     h += `<h2>${x.titulo}</h2><p>${x.texto}</p>` + (l
-      ? `<iframe src="${l.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0]}" height="${l.includes('playlist') ? 380 : 152}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+      ? `<iframe src="${l.replace('open.spotify.com/', 'open.spotify.com/embed/').split('?')[0]}" height="${l.includes('playlist') ? 380 : 152}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
       : `<p><em>🎶 Muy pronto aparece aquí 🎶</em></p>`);
   } else if (x.tipo === 'lista') {
     h += `<h2>${x.titulo}</h2><ol class="lista">${x.items.map((t, i) => `<li class="oculta" onclick="this.classList.remove('oculta')">${i + 1}. ${t}</li>`).join('')}</ol>`;
