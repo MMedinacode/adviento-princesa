@@ -71,6 +71,15 @@
   .quiz button.bien { border-color: #4caf50; background: #e8f7ea; }
   .quiz button.mal { border-color: #e57373; background: #fdecec; }
   iframe { border: 0; border-radius: 12px; width: 100%; }
+  /* Álbum en pantalla completa (día 24) */
+  #show { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #5a2a3c, #1e0c14); }
+  #show[hidden] { display: none; }
+  #show > img { position: absolute; inset: 0 0 100px; width: 100%; height: calc(100% - 100px); object-fit: contain; opacity: 0; transition: opacity 1.2s; }
+  #show .cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; float: none; }
+  #show .lado { position: absolute; top: 40%; z-index: 2; border: 0; background: #fff3; color: #fff; font-size: 2rem; width: 44px; height: 64px; border-radius: 12px; cursor: pointer; }
+  #show .izq { left: 8px; } #show .der { right: 8px; }
+  #showPie { position: absolute; bottom: 92px; width: 100%; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 4px #000; }
+  #showMusica { position: absolute; bottom: 6px; left: 2.5%; width: 95%; }
   .corazon { position: fixed; top: -30px; pointer-events: none; animation: caer linear forwards; z-index: 20; }
   @keyframes caer { to { transform: translateY(110vh) rotate(360deg); opacity: .3; } }
 </style>
@@ -90,9 +99,18 @@
 
 <div class="fondo" id="fondo"><div class="caja" id="caja"></div></div>
 
+<div id="show" hidden>
+  <img id="showA" alt=""><img id="showB" alt="">
+  <button class="cerrar" onclick="cerrarShow()" aria-label="Cerrar">✕</button>
+  <button class="lado izq" onclick="showPaso(-1)" aria-label="Anterior">‹</button>
+  <button class="lado der" onclick="showPaso(1)" aria-label="Siguiente">›</button>
+  <div id="showPie"></div>
+  <iframe id="showMusica" height="80" allow="autoplay; encrypted-media"></iframe>
+</div>
+
 <script>
 // ====== LO QUE TIENES QUE RELLENAR ======
-const WHATSAPP = '';          // tu número con código de país, sin + ni espacios. Ej: '56912345678'
+const WHATSAPP = '56931365012';        // tu número con código de país, sin + ni espacios. Ej: '56912345678'
 const CANCION = 'https://open.spotify.com/track/4vj6sWvmBLMhoF8AWQSeHX';         // link de Spotify de la canción de Camilo (día 3)
 const PLAYLIST = 'https://open.spotify.com/playlist/3jrKED1Xp3Qamb5JDFPOoT';        // link de Spotify de la playlist "nuestras canciones" (día 14)
 // ========================================
@@ -282,7 +300,8 @@ function abrir(d) {
   let h = `<p class="dia">Día ${d} · ${x.emo}</p>`;
   if (x.tipo === 'carta' || x.tipo === 'final') {
     h += `<h2>${x.titulo}</h2><div class="carta">${x.texto}<div class="firma">${x.firma}</div></div>`;
-    if (x.fotos) h += `<div class="collage">${x.fotos.map(f => `<img src="${f}" alt="" loading="lazy">`).join('')}</div>`;
+    if (x.fotos) h += `<div class="collage">${x.fotos.map(f => `<img src="${f}" alt="" loading="lazy">`).join('')}</div>
+      <p style="text-align:center"><button class="btn" onclick="verShow()">▶ Ver todo nuestro álbum en grande</button></p>`;
   } else if (x.tipo === 'foto') {
     h += `<h2>${x.titulo}</h2><div class="polaroid"><img src="${x.foto}" alt="Nosotros"><p>${x.pie}</p></div><p>${x.texto}</p>`;
   } else if (x.tipo === 'cancion') {
@@ -331,6 +350,27 @@ function canjear(d) {
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Mooooor 💗 quiero canjear mi vale: "${v.que}" (día ${d} del calendario)`)}`, '_blank');
   abrir(d);
 }
+
+// Álbum en pantalla completa: dos <img> que se cruzan con fundido, avanza solo cada 4 s
+const show = { i: -1, t: null, frente: 'showA' };
+function verShow() {
+  document.getElementById('show').hidden = false;
+  const m = document.getElementById('showMusica');
+  if (!m.src) m.src = CANCION.replace('open.spotify.com/', 'open.spotify.com/embed/');
+  show.i = -1; showPaso(1);
+}
+function showPaso(n) {
+  show.i = (show.i + n + ALBUM.length) % ALBUM.length;
+  const atras = show.frente, nueva = atras === 'showA' ? 'showB' : 'showA';
+  document.getElementById(nueva).src = ALBUM[show.i];
+  document.getElementById(nueva).style.opacity = 1;
+  document.getElementById(atras).style.opacity = 0;
+  show.frente = nueva;
+  document.getElementById('showPie').textContent = `${show.i + 1} / ${ALBUM.length} 💗`;
+  new Image().src = ALBUM[(show.i + 1) % ALBUM.length]; // precarga la siguiente
+  clearTimeout(show.t); show.t = setTimeout(() => showPaso(1), 4000);
+}
+function cerrarShow() { clearTimeout(show.t); document.getElementById('show').hidden = true; }
 
 let galeria;
 function galMover(n) {
